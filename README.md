@@ -1,18 +1,26 @@
-## Getting Started
+# Conway's Game of Life – Java
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A console implementation of **Conway's Game of Life**, the classic cellular automaton, in plain Java.
 
-## Folder Structure
+## Rules
 
-The workspace contains two folders by default, where:
+On a square grid, each cell is alive (`▣`) or dead (`☐`). At each generation:
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+- a live cell with **2 or 3** live neighbours survives;
+- a dead cell with exactly **3** live neighbours becomes alive;
+- every other cell dies or stays dead.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Code
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+| File | Role |
+|---|---|
+| `Board.java` | The grid. It counts the neighbours and computes the next generation in a separate buffer, so updates happen simultaneously. |
+| `Position.java` | A cell's coordinates. |
+| `App.java` | Places a **glider** on a 30×30 grid and prints 80 generations. |
 
-## Dependency Management
+## Run it
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+```bash
+javac -d bin src/*.java
+java -cp bin App
+```
