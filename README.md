@@ -1,24 +1,14 @@
-# Conway's Game of Life – Java
+# Game of Life
 
-A console implementation of **Conway's Game of Life**, the classic cellular automaton, in plain Java.
+Conway's Game of Life in plain Java, printed in the console.
 
-## Rules
+Each cell on a square grid is either alive (`▣`) or dead (`☐`). At every generation, a live cell with two or three live neighbours survives, a dead cell with exactly three live neighbours comes alive, and every other cell dies or stays dead.
 
-On a square grid, each cell is alive (`▣`) or dead (`☐`). At each generation:
+The code is three files:
 
-- a live cell with **2 or 3** live neighbours survives;
-- a dead cell with exactly **3** live neighbours becomes alive;
-- every other cell dies or stays dead.
-
-## Code
-
-| File | Role |
-|---|---|
-| `Board.java` | The grid. It counts the neighbours and computes the next generation in a separate buffer, so updates happen simultaneously. |
-| `Position.java` | A cell's coordinates. |
-| `App.java` | Places a **glider** on a 30×30 grid and prints 80 generations. |
-
-## Run it
+- `Board.java` is the grid. It counts neighbours and builds the next generation in a separate buffer, so every cell changes at the same time.
+- `Position.java` holds a cell's coordinates.
+- `App.java` puts a glider on a 30 by 30 grid and prints 80 generations.
 
 ```bash
 javac -d bin src/*.java
