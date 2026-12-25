@@ -2,6 +2,10 @@
 
 Conway's Game of Life in plain Java, printed in the console.
 
+![A glider crossing the grid](docs/glider.gif)
+
+<sub>The 80 generations `App.java` prints, turned into a GIF.</sub>
+
 Each cell on a square grid is either alive (`▣`) or dead (`☐`). At every generation, a live cell with two or three live neighbours survives, a dead cell with exactly three live neighbours comes alive, and every other cell dies or stays dead.
 
 The code is three files:
